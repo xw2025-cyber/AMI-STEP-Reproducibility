@@ -29,7 +29,7 @@ For the actual analysis sequence, the original archive contains cohort construct
 
 ## Release checks remaining
 
-- Some original SQL includes embedded record-level values and must not be published as-is. Recover equivalent data-free SQL logic only from the original source in a future release check.
+- Some original SQL includes embedded record-level values and must not be published as-is. Local exact-roundtrip templates are available for 131 queries; the screened templates in the repository exclude the original literal blocks.
 - Source version metadata describes earlier external-evaluation exposure while the final fit and selection records identify MIMIC-IV. This requires author verification of what was available and whether it influenced development, and consistency between the manuscript and release documentation. The extracted code does not establish absence of earlier external evaluation or influence.
 - Link the exact formal analysis scripts, dependencies and graph-generation inputs to the frozen manuscript before declaring an end-to-end reproducible archive. Do not change the clinical data or numerical results during this check.
 - Public release requires checking database terms and any code ownership/licensing with the authors. No license has been assigned in this staging snapshot.
@@ -40,4 +40,8 @@ The expansion adds exact recovered blocks for paired seven-algorithm comparisons
 
 ## Archived figure and table assembly
 
-The recovered rendering and assembly scripts under `figure_sources/` and `table_sources/` retain their original source bytes. See `RENDER_SOURCE_MAP.tsv` for SHA256 identity. They are historical source stages, not evidence that every final figure and table is computationally regenerated. R11.22's 154 frozen file hashes have been verified on the author's Mac. All 568 targeted source-object candidates are located; 125 SQL literal-block splits have exact local reconstruction checks. Forty-two unique dependency hashes remain to be located or tied to the final analysis; several point to historical intermediate and figure artifacts. Clinical source data and original literal values stay local. 
+The recovered rendering and assembly scripts under `figure_sources/` and `table_sources/` retain their original source bytes. See `RENDER_SOURCE_MAP.tsv` for SHA256 identity. They are historical source stages, not evidence that every final figure and table is computationally regenerated. R11.22's 154 frozen file hashes have been verified on the author's Mac. All 568 targeted source-object candidates are located; 131 SQL literal-block splits have exact local reconstruction checks. Of 1,905 pinned source/dependency associations, 1,904 match the expected SHA256. The remaining historical CI trace dependency is AMI_STEP_V26_TARGETED_CI_RESOLVE.py; it is not substituted by a differently hashed script. Clinical source data and original literal values stay local. 
+
+## Additional source archive (R11.22)
+
+The latest recovery adds 88 SQL query templates, 23 selected complete sources, and 14 selected exact function excerpts under `recovered_source_review/`. These are archived stages rather than a new model version. Review and restore templates locally with authorized inputs; no record literal blocks are distributed. See the source map and recovery status in that directory. A numerical raw-data-to-final-output run and a historical environment lock remain unverified. No study analysis was run during source recovery.

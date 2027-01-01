@@ -1,0 +1,2 @@
+WITH frozen(row_no,unit_key,hospital_key) AS (/*__AMI_STEP_LOCAL_ROWS_0001__*/
+) SELECT f.row_no,p.ethnicity AS race_raw,p.hospitaladmitsource AS admission_location,p.unitadmitsource AS icu_admission_source,p.unittype AS icu_type,p.unitdischargelocation AS transfer_destination,p.admissionheight AS height_cm,p.admissionweight AS weight_kg,p.patientunitstayid AS check_unit FROM frozen f JOIN public.patient p ON p.patientunitstayid=f.unit_key AND p.patienthealthsystemstayid=f.hospital_key ORDER BY f.row_no

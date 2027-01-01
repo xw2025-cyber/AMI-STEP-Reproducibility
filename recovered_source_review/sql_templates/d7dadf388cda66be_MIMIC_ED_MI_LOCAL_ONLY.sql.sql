@@ -1,0 +1,2 @@
+WITH frozen(row_no,unit_key,hospital_key) AS (/*__AMI_STEP_LOCAL_ROWS_0001__*/), a AS (SELECT f.*,i.subject_id,i.outtime-interval '2 hours' AS t0 FROM frozen f JOIN mimiciv_icu.icustays i ON i.stay_id=f.unit_key AND i.hadm_id=f.hospital_key)
+SELECT a.row_no,d.icd_code AS code,d.icd_version AS version,'' AS diagnosis_text FROM a JOIN mimiciv_ed.edstays e ON e.hadm_id=a.hospital_key AND e.subject_id=a.subject_id AND e.intime<=e.outtime AND e.outtime<=a.t0 JOIN mimiciv_ed.diagnosis d ON d.stay_id=e.stay_id AND d.subject_id=e.subject_id;

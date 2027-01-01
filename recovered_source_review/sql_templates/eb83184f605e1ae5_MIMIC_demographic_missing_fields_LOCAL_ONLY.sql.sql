@@ -1,0 +1,2 @@
+WITH frozen(row_no,unit_key,hospital_key) AS (/*__AMI_STEP_LOCAL_ROWS_0001__*/
+) SELECT f.row_no,a.race AS race_raw,a.admission_type AS admission_type,a.admission_location AS admission_location,a.insurance AS insurance,a.marital_status AS marital_status,a.language AS language,i.first_careunit AS icu_type,i.last_careunit AS icu_last_type,i.stay_id AS check_unit FROM frozen f JOIN mimiciv_icu.icustays i ON i.stay_id=f.unit_key AND i.hadm_id=f.hospital_key JOIN mimiciv_hosp.admissions a ON a.hadm_id=f.hospital_key ORDER BY f.row_no

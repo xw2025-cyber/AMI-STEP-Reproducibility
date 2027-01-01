@@ -1,0 +1,15 @@
+def plot_calibration(out,h,y,po,pn):
+    fig,ax=plt.subplots(figsize=(6.2,5.2))
+    for p,label,style in [(po,'修复前','--'),(pn,'修复后','-')]:
+        d=pd.DataFrame({'p':p,'y':y}).sort_values('p',kind='stable')
+        d['group']=np.floor(np.arange(len(d))*10/len(d)).astype(int)
+        b=d.groupby('group',sort=True).agg(p=('p','mean'),observed=('y','mean'))
+        ax.plot(b['p'],b['observed'],marker='o',ms=5,lw=1.7,ls=style,label=label)
+    limit=max(float(np.quantile(pn,.99))*1.2,0.10)
+    limit=min(max(limit,.05),.75)
+    ax.plot([0,limit],[0,limit],color='#888',ls=':',lw=1)
+    ax.set(xlim=(0,limit),ylim=(0,limit),xlabel='Mean predicted risk',ylabel='Observed event proportion')
+    ax.legend(frameon=False);ax.spines[['top','right']].set_visible(False)
+    fig.tight_layout()
+    for ext in ['png','svg']:fig.savefig(out/f'Calibration_{h}.{ext}',dpi=250)
+    plt.close(fig)

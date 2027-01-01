@@ -1,0 +1,1 @@
+WITH f(rid,uid,hid) AS (/*__AMI_STEP_LOCAL_ROWS_0001__*/) SELECT f.rid, p.subject_id,p.anchor_year,p.anchor_year_group,EXTRACT(YEAR FROM i.outtime)::int AS shifted_year,EXTRACT(EPOCH FROM (i.outtime-i.intime))/3600 AS icu_hours FROM f JOIN mimiciv_icu.icustays i ON i.stay_id=f.uid AND i.hadm_id=f.hid JOIN mimiciv_hosp.patients p ON p.subject_id=i.subject_id ORDER BY f.rid;

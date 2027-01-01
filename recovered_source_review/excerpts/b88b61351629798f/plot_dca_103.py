@@ -1,0 +1,16 @@
+def plot_dca(out,h,y,po,pn):
+    t=np.linspace(.005,.10,120)
+    old=np.array(dca(y,po,t));new=np.array(dca(y,pn,t))
+    p=y.mean(); all_nb=p-(1-p)*t/(1-t)
+    fig,ax=plt.subplots(figsize=(6.2,5.2))
+    ax.plot(t,old[:,1],ls='--',lw=1.8,label='修复前')
+    ax.plot(t,new[:,1],ls='-',lw=1.8,label='修复后')
+    ax.plot(t,all_nb,ls=':',color='#777777',label='Treat all')
+    ax.axhline(0,color='#999999',lw=1,label='Treat none')
+    ax.set(xlabel='Risk threshold',ylabel='Net benefit',xlim=(.005,.10))
+    ax.legend(frameon=False);ax.spines[['top','right']].set_visible(False)
+    fig.tight_layout()
+    for ext in ['png','svg']:fig.savefig(out/f'DCA_{h}.{ext}',dpi=250)
+    plt.close(fig)
+    return pd.DataFrame({'horizon':h,'threshold':t,'before':old[:,1],'after':new[:,1],
+                         'treat_all':all_nb,'treat_none':np.zeros_like(t)})

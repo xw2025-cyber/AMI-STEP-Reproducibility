@@ -1,0 +1,5 @@
+WITH f(rid,uid,hid,landmark_h) AS (/*__AMI_STEP_LOCAL_ROWS_0001__*/), idx AS (SELECT f.*,i.subject_id,i.outtime+f.landmark_h*interval '1 hour' AS landmark FROM f JOIN mimiciv_icu.icustays i ON i.stay_id=f.uid AND i.hadm_id=f.hid)
+SELECT i.rid,i.landmark_h,(SELECT COUNT(*) FROM mimiciv_icu.icustays c WHERE c.hadm_id=i.hid AND c.subject_id=i.subject_id AND c.intime<=i.landmark AND c.outtime>i.landmark) AS active_icu_count,
+(SELECT COUNT(*) FROM mimiciv_hosp.transfers t WHERE t.hadm_id=i.hid AND t.subject_id=i.subject_id AND t.intime<=i.landmark AND t.outtime>i.landmark AND NULLIF(TRIM(t.careunit),'') IS NOT NULL) AS active_careunit_count,
+(SELECT COUNT(*) FROM mimiciv_hosp.transfers t WHERE t.hadm_id=i.hid AND t.subject_id=i.subject_id AND t.intime<=i.landmark AND t.outtime>i.landmark) AS active_transfer_count
+FROM idx i ORDER BY i.rid,i.landmark_h;
