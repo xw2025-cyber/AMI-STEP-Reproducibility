@@ -4,9 +4,9 @@
   "prior_original_sources": 568,
   "remaining_dependency_pairs_before": 53,
   "remaining_unique_hashes_before": 42,
-  "new_unique_hash_matches": 41,
-  "remaining_unique_hashes": 1,
-  "remaining_dependency_pairs": 1,
+  "new_unique_hash_matches": 42,
+  "remaining_unique_hashes": 0,
+  "remaining_dependency_pairs": 0,
   "candidate_hashes_checked": 306,
   "read_issues": 33,
   "sql_extra_exact_roundtrip": 6,
@@ -16,7 +16,7 @@
     "EXACT_TEXT_EXCERPT_NOT_STANDALONE": 53,
     "EXACT_SOURCE": 72
   },
-  "github_commit": "20e530d7955e2071a8a92b6eee1f4b5313c4d43a",
+  "github_commit": "ee395029580c95763ba4cdc5cb37e85df44d9ba5",
   "github_repo": "https://github.com/xw2025-cyber/AMI-STEP-Reproducibility",
   "research_code_executed": false,
   "statistics_recomputed": false,
@@ -24,15 +24,26 @@
   "full_numerical_reproduction_verified": false,
   "public_release_ready": false,
   "dependency_pairs_total": 1905,
-  "dependency_pairs_matched": 1904,
+  "dependency_pairs_matched": 1905,
   "sql_exact_roundtrip_total": 131,
-  "new_repository_source_files": 125,
+  "new_repository_source_files": 126,
   "new_repository_source_types": {
     "sql_templates": 88,
     "excerpts": 14,
-    "exact_sources": 23
+    "exact_sources": 24
   },
   "candidate_copies_not_added": 88,
-  "unresolved_source_reference": "AMI_STEP_V26_TARGETED_CI_RESOLVE.py",
-  "unresolved_expected_sha256": "dfc85e2d8ab1a07ed959e740763d2ec90c3546f99ff2e271687ebf56d6033b81"
+  "unresolved_source_reference": null,
+  "unresolved_expected_sha256": null,
+  "last_source_recovery": {
+    "name": "AMI_STEP_V26_TARGETED_CI_RESOLVE.py",
+    "sha256": "dfc85e2d8ab1a07ed959e740763d2ec90c3546f99ff2e271687ebf56d6033b81",
+    "bytes": 25949,
+    "original_exact_hash_match": true,
+    "origin": "Author-uploaded original file after locating historical delivery",
+    "historical_run_receipt": "AMI_STEP_V26_TARGETED_CI_LOCAL_20261220_212649.zip",
+    "scope": "Historical fixed-prediction targeted CI review; source hash verified, not re-executed."
+  },
+  "tracked_pinned_dependencies_complete": true,
+  "github_commit_note": "Previous repository commit before adding final source. The next commit archives this receipt."
 }

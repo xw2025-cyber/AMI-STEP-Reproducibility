@@ -4,4 +4,6 @@ This directory contains additional original research source logic and excerpts, 
 - `exact_sources/`: selected complete archived scripts for cohort/measurement preparation, benchmark source, or table assembly. Some scripts require local files and create or modify derived tables; review before running in an authorized isolated workspace.
 - `excerpts/`: exact benchmark, calculator-check and rendering function blocks. These are not standalone programs.
 - `SOURCE_MAP.tsv`: original source and reviewed byte SHA256, with line ranges for excerpts. No claim of a complete runnable pipeline or new statistical analysis is made.
-- `RECOVERY_STATUS.json`: verified local archive counts reported by the author's Mac. The remaining historical CI trace dependency is not silently substituted.
+- `RECOVERY_STATUS.json`: verified local archive counts reported by the author's Mac. The last historical CI source has been recovered at its exact expected SHA256; all tracked pinned associations now match. This is file-level provenance, not a verification of numerical reproduction or a public release.
+
+The exact historical `AMI_STEP_V26_TARGETED_CI_RESOLVE.py` (25,949 bytes) is preserved with its original hash. It performs targeted fixed-prediction interval review with authorized local inputs and legacy reference tables. Its original workflow and labels are retained unchanged; a recovery is not a new statistical result.
