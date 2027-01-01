@@ -1,0 +1,44 @@
+R11.22_item	caption	candidate_source_scope	status
+Figure 1	Study cohorts, timing of assessment and mortality after intensive care unit (ICU) transfer.	cohort SQL; cohort closeout; final Figure 1 rendering	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Figure 2	Predictive performance at seven cumulative daily horizons after intensive care unit (ICU) transfer.	candidate_ml; candidate_extended; elastic_net_selection; external_evaluation; algorithm_metrics; sofa_evaluation; en8_and_probability	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Figure 3	External day-7 discrimination and calibration, and discrimination within hospitals.	external_evaluation; hospital_transport; en8_and_probability	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Figure 4	Global and individual explanations of predicted in-hospital mortality by day 7.	shapley; shapley_en8; shapley_aggregation	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Figure 5	Lead time, incremental predictive value and prioritization of clinical review.	early_prediction; capacity; clinical_capacity; elastic_net_selection	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Figure 6	Individual risk estimates and clinical review in the AMI-STEP web calculator.	portable_prediction; en8_and_probability; separate calculator repository	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S1	Prediction error and discrimination across seven algorithms.	candidate_ml; candidate_extended; elastic_net_selection	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S2	External calibration of EN27 before and after updating.	calibration_update; monotone_calibration	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S3	Global probability-scale SHAP attribution across days 1–7.	shapley_seven_days; shapley_aggregation; shapley_en8	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S4	Day-7 discrimination of EN27 in clinical subgroups.	subgroups	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S5	Discrimination of EN8 by cardiovascular history and diagnosis.	cardiovascular_subgroups; subgroups	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S6	Predictor availability and sensitivity to missing inputs.	preprocessing; missingness orchestration needed	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S7	Paired comparisons between models and with clinical scores.	paired_algorithm_comparison; sofa_evaluation; capacity	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S8	Day-1 discrimination and precision–recall curves in both cohorts.	algorithm_metrics; external_evaluation	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S9	Recorded patient locations and time in each state after transfer.	multistate; multistate_sensitivity	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S10	Within-hospital discrimination and performance by hospital volume.	hospital_transport; external_evaluation	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Figure S11	Prediction error after renal updating and in estimating the timing of death.	landmark; timing_continuous	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Table 1	Baseline characteristics of the development and external validation cohorts.	cohort SQL; predictor extraction; cohort aggregate source	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Table 2	Discrimination, prediction error and calibration at days 1 and 7.	elastic_net_selection; external_evaluation; en8_and_probability	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S1	Daily model performance and Brier skill scores.	elastic_net_selection; external_evaluation; algorithm_metrics	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S2	Candidate predictors, measurement definitions and data availability.	predictor SQL; candidate_ml	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S3	EN27 versus age and elapsed ICU stay across days and decision thresholds.	elastic_net_selection; clinical_capacity	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S4	Out-of-fold performance of seven algorithms in MIMIC-IV.	candidate_ml; candidate_extended; elastic_net_selection	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S5	Global probability-scale SHAP values for days 1–7.	shapley_seven_days; shapley_aggregation	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S6	Clinical subgroup performance and within-model contrasts.	subgroups	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S7	Prediction at earlier pre-transfer time points.	early_prediction	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S8	External calibration and time-specific updating.	calibration_update; monotone_calibration	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S9	Risk-based selection at a fixed clinical review capacity.	capacity; hospital_capacity; clinical_capacity; sofa_evaluation	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S10	ICU readmission and joint risk stratification for mortality and readmission.	secondary; multistate	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S11	Comparisons with SOFA, APACHE and T0-adapted SWIFT.	sofa_evaluation; clinical benchmark orchestration needed	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S12	Model performance by admission era in MIMIC-IV.	admission_era	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S13	Paired comparisons of EN27 and EN8.	paired_algorithm_comparison; en8_and_probability	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S14	Model performance by predictor availability and simulated missingness.	candidate_ml; missingness orchestration needed	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S15	Review capacity, risk cutoffs and workload.	capacity; clinical_capacity	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S16	Decision curves in eICU-CRD.	elastic_net_selection; external_evaluation	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S17	Post-transfer creatinine changes and landmark prediction of subsequent outcomes.	landmark	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S18	Recorded post-transfer states and risk profiles.	multistate; multistate_sensitivity	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S19	Cardiovascular subgroup performance and within-model contrasts.	cardiovascular_subgroups; subgroups	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S20	Hospital size and within-hospital discrimination.	hospital_transport; external_evaluation	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S21	Timing of death within seven days of ICU transfer.	timing_continuous	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Table S22	Electrocardiographic and echocardiographic characteristics in MIMIC-IV.	ecg_echo_summary; ECG/echo SQL	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Central Illustration	Study summary	central illustration drawing source needed	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
+Supplementary Data File 1	Additional evidence and paired comparisons	paired_algorithm_comparison; capacity; secondary; full workbook assembly needed	SOURCE_CANDIDATES_NOT_END_TO_END_VERIFIED
