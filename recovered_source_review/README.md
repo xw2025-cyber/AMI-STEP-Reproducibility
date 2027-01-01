@@ -1,9 +1,13 @@
-# Recovered source stages
-This directory contains additional original research source logic and excerpts, not a replacement for the formal analytic implementation in `ami_step/`. The SHA-256 map ties every retained file to its original source. Historical/exploratory extraction variants are preserved as research provenance, **not all were used in R11.22**.
-- `sql_templates/`: exact source text with record-literal blocks externalized. The empty comment marker is deliberately not executable; use authorized local bindings produced from the original archived query to restore exact source. No patient rows, identifiers supplied as input, or binding files are distributed.
-- `exact_sources/`: selected complete archived scripts for cohort/measurement preparation, benchmark source, or table assembly. Some scripts require local files and create or modify derived tables; review before running in an authorized isolated workspace.
-- `excerpts/`: exact benchmark, calculator-check and rendering function blocks. These are not standalone programs.
-- `SOURCE_MAP.tsv`: original source and reviewed byte SHA256, with line ranges for excerpts. No claim of a complete runnable pipeline or new statistical analysis is made.
-- `RECOVERY_STATUS.json`: verified local archive counts reported by the author's Mac. The last historical CI source has been recovered at its exact expected SHA256; all tracked pinned associations now match. This is file-level provenance, not a verification of numerical reproduction or a public release.
+# Additional analysis sources
 
-The exact historical `AMI_STEP_V26_TARGETED_CI_RESOLVE.py` (25,949 bytes) is preserved with its original hash. It performs targeted fixed-prediction interval review with authorized local inputs and legacy reference tables. Its original workflow and labels are retained unchanged; a recovery is not a new statistical result.
+This directory contains archived research source code, including historical and exploratory versions. Consult the manuscript and source maps to identify the R11.22 specifications.
+
+| Directory or file | Contents |
+|---|---|
+| `sql_templates/` | SQL templates with record-level literal blocks excluded; restore them with authorized local bindings before execution. |
+| `exact_sources/` | Complete selected scripts for cohort preparation, benchmark calculations and table assembly. |
+| `excerpts/` | Original benchmark, calculator and rendering functions. |
+| `SOURCE_MAP.tsv` | Original and retained-file SHA-256 hashes and excerpt line ranges. |
+| `RECOVERY_STATUS.json` | Local archive verification counts and outstanding reproduction checks. |
+
+The original `AMI_STEP_V26_TARGETED_CI_RESOLVE.py` is included for the targeted fixed-prediction confidence-interval analysis. It requires authorized local inputs and historical reference tables. Source identity is verified; numerical reproduction has not been rerun.
