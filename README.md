@@ -1,0 +1,35 @@
+# AMI-STEP — R11.22 source review
+
+Research on cumulative in-hospital mortality during days 1–7 after ICU transfer in adult patients with acute myocardial infarction.
+
+**Private staging snapshot, not a complete public reproducibility release.** This repository contains recovered statistical source excerpts and selected SQL from the archived AMI-STEP research. It does not contain clinical records, predictions at patient level, model parameter files, database credentials or the manuscript. The original research code and frozen R11.22 outputs remain unchanged in the local archive.
+
+## Analysis map
+
+| Component | Recovered implementation |
+| --- | --- |
+| Person-day expansion, preprocessing, elastic-net fitting, cumulative competing-risk prediction | `ami_step/trainer.py`, `candidate_ml.py`, `portable_prediction.py` |
+| Seven algorithms and mean daily Brier selection | `candidate_ml.py`, `candidate_extended.py`, `elastic_net_selection.py` |
+| Fixed-prediction external evaluation, calibration, decision curves, hospital-level estimates | `external_evaluation.py`, `algorithm_metrics.py`, `en8_and_probability.py` |
+| Fixed review capacity and threshold comparisons | `capacity.py` |
+| Clinical subgroups | `subgroups.py` |
+| Earlier cutoffs, secondary outcomes and landmark analyses | `early_prediction.py`, `secondary.py`, `landmark.py`, `multistate.py` |
+| Individual and global attribution | `shapley.py`, `shapley_seven_days.py`, `shapley_en8.py` |
+| SQL excerpts for derived cohort export, predictor preparation and ECG/echo characterization | `sql/` |
+
+The source excerpts preserve historical defaults and signatures. These are not necessarily the locked model settings: for the formal EN27 and EN8 use inverse penalty strength C=0.15 and L1 mixing proportion 0.25, with the corresponding frozen feature order and preprocessing. Do not use historical defaults as the final specification. Time is represented in hours, with 7 daily horizons; competing outcome classes are 0 (continued hospitalization / event-free), 1 (death), 3 (live discharge). The final manuscript is the authority for analysis definitions and interpretation. `SOURCE_MAP.tsv` records each extracted block's original source hash, review-copy hash, and line range. Functions are extracted without algorithmic edits; the seven-day SHAP module additionally imports its original helper and seed from the companion module.
+
+## Setup and use
+
+Python 3 with NumPy, pandas, SciPy, scikit-learn and threadpoolctl; XGBoost, LightGBM and CatBoost are needed for the corresponding candidate estimators. Versions in the original research environment must be verified before a formal reproduction. `requirements.txt` is a dependency list, **not** a historical environment lock. Run `python -m unittest discover -s tests` from the repository root for a synthetic, data-free smoke test. This does not reproduce or re-estimate study results.
+
+The selected SQL relies on locally derived tables and authorized database schemas (MIMIC-IV 3.1 and eICU-CRD 2.0); some historical preparation files create or modify derived tables. Review SQL before use in an authorized separate database. These files are not a complete raw-data-to-analysis extract. No restricted data are included. Researchers must obtain their own credentialed access under the databases' terms.
+
+For the actual analysis sequence, the original archive contains cohort construction and harmonization, patient-grouped nested cross-validation in MIMIC-IV, mean D1–D7 Brier selection, full MIMIC-IV fits and eICU-CRD evaluation. The staging code does not include every orchestration script, exact fold assignments, frozen coefficients or all extraction dependencies. It cannot independently regenerate every R11.22 table and figure. The source excerpts cover analytic operations; exact release lineage still requires connecting them to the complete archived inputs and outputs.
+
+## Release checks remaining
+
+- Some original SQL includes embedded record-level values and must not be published as-is. Recover equivalent data-free SQL logic only from the original source in a future release check.
+- Source version metadata describes earlier external-evaluation exposure while the final fit and selection records identify MIMIC-IV. This requires author verification of what was available and whether it influenced development, and consistency between the manuscript and release documentation. The extracted code does not establish absence of earlier external evaluation or influence.
+- Link the exact formal analysis scripts, dependencies and graph-generation inputs to the frozen manuscript before declaring an end-to-end reproducible archive. Do not change the clinical data or numerical results during this check.
+- Public release requires checking database terms and any code ownership/licensing with the authors. No license has been assigned in this staging snapshot.
