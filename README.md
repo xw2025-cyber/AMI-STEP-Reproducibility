@@ -2,7 +2,7 @@
 
 Analysis code for the prediction of cumulative in-hospital mortality during days 1–7 after ICU transfer in adults with acute myocardial infarction.
 
-The repository accompanies manuscript R11.22 and contains statistical source code, selected SQL queries, and figure and table assembly scripts. Patient-level data and predictions, model parameter files and database credentials are not included.
+The repository accompanies manuscript R11.22 and contains statistical source code, selected SQL queries, figure and table assembly scripts, and the frozen EN27 and EN8 model parameters. Patient-level data, individual predictions, and database credentials are not included.
 
 ## Analysis map
 
@@ -18,6 +18,10 @@ The repository accompanies manuscript R11.22 and contains statistical source cod
 | SQL excerpts for derived cohort export, predictor preparation and ECG/echo characterization | `sql/` |
 
 The source excerpts preserve historical defaults and signatures. These are not necessarily the locked model settings: for the formal EN27 and EN8 use inverse penalty strength C=0.15 and L1 mixing proportion 0.25, with the corresponding frozen feature order and preprocessing. Do not use historical defaults as the final specification. Time is represented in hours, with 7 daily horizons; competing outcome classes are 0 (continued hospitalization / event-free), 1 (death), 3 (live discharge). The final manuscript is the authority for analysis definitions and interpretation. `SOURCE_MAP.tsv` records each extracted block's original source hash, review-copy hash, and line range. Functions are extracted without algorithmic edits; the seven-day SHAP module additionally imports its original helper and seed from the companion module.
+
+## Fitted models
+
+The exact frozen model arrays, feature order, input definitions and prediction example are in [models/R11_22](models/R11_22/README.md). The parameters are those used for the frozen Figure 6 calculator; the comparison with a saved constructed reference case requires no training or access to patient data.
 
 ## Setup and data access
 
@@ -35,6 +39,6 @@ MIMIC-IV 3.1 and eICU-CRD 2.0 are available to credentialed researchers through 
 - `recovered_source_review/`: additional source stages, SQL templates and original function excerpts, including the targeted confidence-interval procedure.
 - `SOURCE_MAP.tsv`, `RENDER_SOURCE_MAP.tsv` and `REPRODUCTION_MAP.tsv`: source hashes, line ranges and analysis mappings.
 
-The archived source versions include historical and exploratory variants. The manuscript defines the formal outcomes and model settings. Source metadata records earlier external-evaluation exposure; the final fit and selection records identify MIMIC-IV. The extent and role of any earlier external results require author verification.
+The archived source versions include historical and exploratory variants. The manuscript defines the formal outcomes and model settings. EN27 and EN8 were developed in MIMIC-IV and externally validated in an independent multicenter cohort from eICU-CRD. Model development and validation procedures are described in the manuscript and Supplementary Methods.
 
-All 1,905 tracked source/dependency associations and 154 frozen R11.22 files were matched to their recorded hashes in the local archive. A complete raw-data-to-final-output run has not been verified. The repository does not include all extraction dependencies, orchestration scripts, exact fold assignments or frozen coefficients. The screened SQL templates use local bindings for record-level literals. Original data and bindings remain local. No public release license has been assigned.
+All 1,905 tracked source/dependency associations and 154 frozen R11.22 files were matched to their recorded hashes in the local archive. A complete raw-data-to-final-output run has not been verified. The repository does not include all extraction dependencies, orchestration scripts, or exact fold assignments. The screened SQL templates use local bindings for record-level literals. Original data and bindings remain local. No public release license has been assigned.

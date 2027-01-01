@@ -1,0 +1,59 @@
+{
+  "constructed_example_not_patient": true,
+  "source": "Final Figure 6 Mac browser frozen 14-probability acceptance",
+  "variables": {
+    "age": 70,
+    "female": 0,
+    "icu_hours_at_t0": 48,
+    "map_min6_hourly": 75,
+    "hr_mean6_hourly": 80,
+    "spo2_min6_hourly": 96,
+    "gcs_last24h": 15,
+    "creatinine_last72h": 1.0,
+    "rr_mean6_hourly": 18,
+    "hemoglobin_last24h": 12,
+    "potassium_last24h": 4.2,
+    "map_delta6_hourly": 2,
+    "map_sd6h": 5,
+    "hr_sd6h": 6,
+    "sbp_min6h": 105,
+    "sbp_max6h": 130,
+    "dbp_min6h": 58,
+    "sodium_24h": 138,
+    "bun_24h": 22,
+    "platelets_24h": 200,
+    "wbc_24h": 9,
+    "glucose_24h": 118,
+    "bicarbonate_24h": 24,
+    "chloride_24h": 103,
+    "creatinine_delta72h": 0.1,
+    "temperature_6h": 36.8,
+    "map_mean6h": 82
+  },
+  "frozen_model_outputs": {
+    "EN27": {
+      "risk": [
+        0.0006038005786716646,
+        0.00143180769057544,
+        0.001984720647215842,
+        0.0023039193103399675,
+        0.0027797864345972634,
+        0.0030022955960974287,
+        0.0031615768845385064
+      ],
+      "missing": 0
+    },
+    "EN8": {
+      "risk": [
+        0.0009279427003204876,
+        0.002195737992642161,
+        0.00304762344908848,
+        0.003537368833266231,
+        0.0042781554580853635,
+        0.0046570168283999736,
+        0.0049493584886215435
+      ],
+      "missing": 0
+    }
+  }
+}

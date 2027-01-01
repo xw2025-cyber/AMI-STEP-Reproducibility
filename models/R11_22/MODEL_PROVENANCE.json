@@ -1,0 +1,27 @@
+{
+  "model_parameters": {
+    "EN27": {
+      "original_npz_sha256": "0bbe311a2d6461b66930662aa19e20e5a82f1165eee7fd93abc4b24b7dc9ba51",
+      "published_json_sha256": "84aea7da27420f39c7c3a22872fea6a3918a6d9dc16899008e214e6b9bd58d77",
+      "frozen_source": "MAIN27_EN_PARAMETERS_LOCAL_ONLY.npz"
+    },
+    "EN8": {
+      "original_npz_sha256": "9d7718b3cbc47543b3dcf0c035df189abdb1893f8557990d725928906b438bc8",
+      "published_json_sha256": "c8ffec8f41fcd47149f2a992598217950697559d2f3b266a461d47988f89c32a",
+      "frozen_source": "EN8_FINAL_LOCAL_ONLY.npz"
+    }
+  },
+  "feature_order_source": {
+    "EN27": {
+      "name": "DUAL_EN27_SPEC_LOCAL_ONLY.json",
+      "sha256": "15bf63a4edc569abf4f18115e7f108d7a77ab6ceb03a0603bf5aab1aac26eb94"
+    },
+    "EN8": {
+      "name": "ami27_unified_en8.py",
+      "sha256": "9d049f5d76b74c0c6b165a94cd7cd831a7c1e6ecb52591d47a7d9fb32b64da91"
+    }
+  },
+  "figure6_frozen_interface_sha256": "1f1d8fcc2d0e78172652340247213aa5065978eda9ea9aa09c99f55786d60378",
+  "reference_sha256": "69a77c2f2c8e07594f822f5488a73ca652001f88f6786291d22e55d8d27c8afb",
+  "transformation": "Lossless conversion of frozen numeric arrays to JSON; no fit or performance analysis."
+}

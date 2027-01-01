@@ -1,0 +1,28 @@
+feature,unit,definition,EN27_position,EN8_position
+age,years,Age at index ICU admission; eICU >89 coded as 90.,1,1
+female,binary,Recorded female=1; male=0; other/unknown missing.,2,2
+icu_hours_at_t0,h,"Elapsed hours from index ICU admission to T0, not total ICU length of stay.",3,3
+map_min6_hourly,mmHg,"Minimum of recent hourly MAP means; invasive preferred per hour. Bins floor((T0−observation time)/1 h); source [T0−12 h,T0), recent bins 0–5, preceding 6–11; average observed bins only.",4,4
+hr_mean6_hourly,beats/min,"Mean of observed hourly heart-rate means. Bins floor((T0−observation time)/1 h); source [T0−12 h,T0), recent bins 0–5, preceding 6–11; average observed bins only.",5,5
+rr_mean6_hourly,breaths/min,"Mean of observed hourly respiratory-rate means. Bins floor((T0−observation time)/1 h); source [T0−12 h,T0), recent bins 0–5, preceding 6–11; average observed bins only.",6,
+spo2_min6_hourly,%,"Minimum of observed hourly SpO2 means. Bins floor((T0−observation time)/1 h); source [T0−12 h,T0), recent bins 0–5, preceding 6–11; average observed bins only.",7,6
+gcs_last24h,points,"Most recent valid GCS total in 24 h; historical MIMIC same-time component summation is indicated, and eICU v4 uses latest non-conflicting total-score charting.",8,7
+creatinine_last72h,mg/dL,"Latest eligible value in [T0−24 h,T0), ordered by sample time and event ID descending, rounded to 3 decimals. If absent, rank past 7 days by sample and availability times descending; use the top value only if ties agree and lag rounded to 2 decimals is ≤72 h.",9,8
+hemoglobin_last24h,g/dL,Latest eligible haemoglobin within 24 h; MIMIC GateB sorts by sample time and event ID and rounds to 3 decimals; eICU historical replay supports latest-value rule.,10,
+potassium_last24h,mmol/L,"Latest eligible potassium in [T0−24 h,T0); sample time then event ID descending; 3 decimals.",11,
+map_delta6_hourly,mmHg,"Recent minus preceding six-bin mean MAP, each mean rounded to 2 decimals before subtraction; final rounding to 2 decimals. Bins floor((T0−observation time)/1 h); source [T0−12 h,T0), recent bins 0–5, preceding 6–11; average observed bins only.",12,
+map_sd6h,mmHg,Within 6 h before T0: Sample SD of eligible raw MAP measurements (historical candidate definition).,13,
+hr_sd6h,beats/min,Within 6 h before T0: Sample SD of eligible raw heart-rate measurements (historical candidate definition).,14,
+sbp_min6h,mmHg,Within 6 h before T0: Minimum of eligible raw SBP measurements (historical candidate definition).,15,
+sbp_max6h,mmHg,Within 6 h before T0: Maximum of eligible raw SBP measurements (historical candidate definition).,16,
+dbp_min6h,mmHg,Within 6 h before T0: Minimum of eligible raw DBP measurements (historical candidate definition).,17,
+sodium_24h,mmol/L,"Latest eligible sodium within 24 h; MIMIC lower bound exclusive, eICU inclusive, upper bound inclusive.",18,
+bun_24h,mg/dL,"Latest eligible BUN within 24 h; MIMIC lower bound exclusive, eICU inclusive, upper bound inclusive.",19,
+platelets_24h,10^9/L,"Latest eligible platelets within 24 h; MIMIC lower bound exclusive, eICU inclusive, upper bound inclusive.",20,
+wbc_24h,10^9/L,"Latest eligible white blood cells within 24 h; MIMIC lower bound exclusive, eICU inclusive, upper bound inclusive.",21,
+glucose_24h,mg/dL,"Latest eligible glucose within 24 h; MIMIC lower bound exclusive, eICU inclusive, upper bound inclusive.",22,
+bicarbonate_24h,mmol/L,"Latest eligible bicarbonate within 24 h; MIMIC lower bound exclusive, eICU inclusive, upper bound inclusive.",23,
+chloride_24h,mmol/L,"Latest eligible chloride within 24 h; MIMIC lower bound exclusive, eICU inclusive, upper bound inclusive.",24,
+creatinine_delta72h,mg/dL,"Latest minus earliest eligible creatinine in (T0−72 h,T0], at least two records in historical rule.",25,
+temperature_6h,degrees C,Mean eligible temperature within 6 h before T0; historical eICU supplementation not fully reproduced.,26,
+map_mean6h,mmHg,Within 6 h before T0: Arithmetic mean of eligible raw MAP measurements (historical candidate definition).,27,
