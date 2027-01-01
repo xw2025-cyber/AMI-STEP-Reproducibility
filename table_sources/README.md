@@ -1,0 +1,2 @@
+# Archived aggregate table assembly
+These are exact preserved source stages for the review-capacity extension (now Supplementary Table S9) and ECG/echo table (originally S29, now S22). Their original labels, input archive names, and paths remain unchanged for provenance. They require the specific frozen aggregate input workbooks/CSV exports and do not represent a complete R11.22 workbook assembly pipeline. No individual records are included.
